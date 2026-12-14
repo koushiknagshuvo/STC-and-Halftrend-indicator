@@ -1,0 +1,23 @@
+//@version=5
+indicator("Hilega Milega (by NK Sir)", shorttitle="Hilega Milega", overlay=false)
+
+// --- Inputs ---
+rsiSource = input.source(close, title="RSI Source")
+rsiLength = input.int(9, minval=1, title="RSI Length")
+emaLength = input.int(3, minval=1, title="Price Strength Indicator(EMA)")
+wmaLength = input.int(21, minval=1, title="Volume Strength Indicator(WMA)")
+
+// --- Calculations ---
+rsiVal = ta.rsi(rsiSource, rsiLength)
+priceStrength = ta.ema(rsiVal, emaLength)
+volumeStrength = ta.wma(rsiVal, wmaLength)
+
+// --- Plots ---
+pRsi = plot(rsiVal, title="RSI", color=color.new(#434651, 0), linewidth=1)
+pMid = plot(50, title="Centre line", color=color.new(#434651, 0), linewidth=1)
+plot(volumeStrength, title="Volume strength", color=color.new(#f23645, 0), linewidth=1)
+plot(priceStrength, title="Price strength", color=color.new(#4caf50, 0), linewidth=1)
+
+// --- Background Fill ---
+fillColor = rsiVal > 50 ? color.new(#f23645, 85) : color.new(#2962ff, 85)
+fill(pRsi, pMid, color=fillColor, title="HM Background")
